@@ -1,0 +1,26 @@
+# Dependency policy, checked by `cargo deny check` in CI.
+
+[graph]
+all-features = true
+
+[advisories]
+# Known vulnerabilities, unmaintained crates, and yanked versions fail the check.
+yanked = "deny"
+ignore = []
+
+[licenses]
+# Permissive licenses only, which allow closed-source and commercial use as long as their notices
+# ship with the software. Copyleft licenses such as GPL fail the check.
+allow = ["Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MIT", "Unicode-3.0", "Zlib"]
+confidence-threshold = 0.8
+unused-allowed-license = "allow" # The list covers common licenses before any dependency uses them.
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true # Workspace path dependencies are not wildcards in practice.
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

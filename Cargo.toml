@@ -1,0 +1,43 @@
+[workspace]
+members = ["crates/*", "xtask"]
+default-members = ["crates/app-name-cli"] # Lets `cargo run` target the CLI without `--package`.
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+authors = ["Christopher McMahon <chris@carrnexa.com>"]
+homepage = "https://carrnexa.com"
+repository = "https://github.com/carrnexa/template-rust-cli"
+publish = false
+
+[workspace.dependencies]
+# Local crates
+app-name-core = {path = "crates/app-name-core"}
+
+# Third-party crates
+clap = {version = "4.6.10", features = ["derive"]} # Command-line argument parsing.
+jiff = "1.1.1"                                     # Dates and times with system time zone support.
+tempfile = "3.27.0"                                # Temporary files and directories for tests.
+thiserror = "2.0.21"                               # Typed error enums for library crates.
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny" # Every unsafe operation needs its own `unsafe` block, even inside `unsafe fn`.
+unused_qualifications = "warn"  # Flags paths that are already in scope.
+
+[workspace.lints.clippy]
+pedantic = {level = "warn", priority = -1}
+dbg_macro = "warn"                  # Debugging output left in code.
+todo = "warn"                       # Unfinished code paths.
+unimplemented = "warn"              # Unfinished code paths.
+undocumented_unsafe_blocks = "warn" # Every `unsafe` block needs a `// SAFETY:` comment.
+unwrap_used = "warn"                # Prefer `expect` with a message, or real error handling.
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+
+[profile.release]
+codegen-units = 1 # Slower builds, better optimization.
+lto = "fat"       # Cross-crate optimization for the final binary.
