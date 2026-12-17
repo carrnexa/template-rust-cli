@@ -23,7 +23,7 @@ Order a file's items by these sections, from top to bottom. Leave out any sectio
 7. `main`, in binary crates
 8. The `#[cfg(test)] mod tests` block
 
-Within each section, define helpers before the code that uses them where the order allows, so a file reads top-down.
+Within each section, define helpers before the code that uses them where the order allows, so a file reads top-down. Types that describe a hierarchy, such as clap command and argument types, read from the root down instead.
 
 ## Control Flow
 
