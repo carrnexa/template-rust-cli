@@ -1,0 +1,127 @@
+# Template | Rust CLI
+
+CarrNexa's template repository for Rust CLI projects.
+
+## Required Software
+
+The following software is required to use this repository:
+
+| Name | Tested Versions | Notes |
+| - | :-: | - |
+| [Rust (rustup)](https://rustup.rs) | 1.100.1 | rustup installs the pinned toolchain from [rust-toolchain.toml](rust-toolchain.toml) automatically |
+| [Git](https://git-scm.com/install/) | 2.51.0 | Only needed if cloning or contributing |
+| [Git LFS](https://git-lfs.com) | 3.7.0 | Only needed if cloning or contributing |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | 0.11.17 | Only needed if contributing (installs pre-commit) |
+
+> [!NOTE]
+> The software versions listed above are known to work with this repository. Other versions may work as well, but it's not guaranteed.
+
+## Using This Template
+
+Generate a new project from this template with one of the following methods:
+
+- **GitHub Web**: Go to [carrnexa/template-rust-cli](https://github.com/carrnexa/template-rust-cli) on GitHub and click the "Use this template" button in the top right corner.
+- **GitHub CLI**: Utilize the GitHub CLI template feature by running:
+
+    ```bash
+    gh repo create <new-repo-name> --template carrnexa/template-rust-cli --clone
+    ```
+
+- **Git Clone**: Create an empty GitHub repository first, then clone the template repository and push it up to your remote.
+
+    ```bash
+    git clone git@github.com:carrnexa/template-rust-cli.git <new-repo-name>
+    cd <new-repo-name>
+    git remote set-url origin git@github.com:carrnexa/<new-repo-name>.git
+    git push -u origin main
+    ```
+
+Once generated, update all project-specific values to avoid conflicts with the original template repository. At minimum, this includes:
+
+| File | Values |
+| - | - |
+| [Cargo.toml](Cargo.toml) | `repository`, `default-members`, and the `app-name-core` entry in `[workspace.dependencies]` |
+| [crates/app-name-core/Cargo.toml](crates/app-name-core/Cargo.toml) | `name` and `description` |
+| [crates/app-name-cli/Cargo.toml](crates/app-name-cli/Cargo.toml) | `name`, `description`, the `[[bin]]` `name`, and the `app-name-core` dependency |
+| [crates/app-name-cli/src/main.rs](crates/app-name-cli/src/main.rs) | The `name` in `#[command(...)]` and the `Cli` doc comment, which becomes the help description |
+| [crates/app-name-cli/src/commands/example.rs](crates/app-name-cli/src/commands/example.rs) | The `app_name_core` import |
+| [crates/app-name-cli/tests/cli.rs](crates/app-name-cli/tests/cli.rs) | `CARGO_BIN_EXE_app` and the expected help description |
+| [.github/copilot-instructions.md](.github/copilot-instructions.md) | The crate names in the project context |
+
+> [!TIP]
+> Name the crates after the project with a `-core` and `-cli` suffix, and rename their directories under `crates/` to match. For example, a project named `new-project` would use the crates `new-project-core` and `new-project-cli` in `crates/new-project-core/` and `crates/new-project-cli/`, import the core crate as `new_project_core`, and name the binary `new-project`.
+
+After those updates are made, run `cargo xtask check` to confirm everything still builds and passes; then, remove this section and update any remaining references below.
+
+## Quickstart
+
+Clone the repository:
+
+```bash
+git clone git@github.com:carrnexa/template-rust-cli.git
+cd template-rust-cli
+```
+
+View available app commands and their usage:
+
+```bash
+cargo run -- -h
+cargo run -- example -h
+```
+
+Build an optimized binary, which is written to `target/release/`:
+
+```bash
+cargo build --release
+```
+
+Install the binary to Cargo's bin directory so `app` can be run from anywhere:
+
+```bash
+cargo install --path crates/app-name-cli
+```
+
+## Repository Layout
+
+| Path | Purpose |
+| - | - |
+| [crates/app-name-core/](crates/app-name-core/) | Library crate holding pure logic with no terminal, file, or process I/O |
+| [crates/app-name-cli/](crates/app-name-cli/) | Binary crate that owns argument parsing, I/O, and exit codes |
+| [xtask/](xtask/) | Repository automation run through `cargo xtask` |
+| [changes/](changes/) | Changelog fragments for the next release |
+| [docs/](docs/) | Process documentation |
+| [hooks/](hooks/) | Git hook scripts run through pre-commit |
+
+## Checks
+
+Repository checks are run through `cargo xtask`, so local runs and CI use the same commands:
+
+| Command | Runs |
+| - | - |
+| `cargo xtask check` | Every check CI runs: format check, clippy, tests, and docs |
+| `cargo xtask fmt` | Formats all code in place |
+| `cargo xtask lint` | Clippy with warnings treated as errors |
+| `cargo xtask test` | All tests, including doc tests |
+| `cargo xtask doc` | Docs with warnings treated as errors |
+
+CI also runs `cargo deny check` to enforce the dependency license and advisory policy in [deny.toml](deny.toml). To run it locally, install it with `cargo install --locked cargo-deny`.
+
+## Git Hooks
+
+This repository uses Git hooks to run a series of checks before code is committed and to prefix commit messages with the issue reference from the branch name (e.g. `GH-123:` or `ABC-123:`). Binary and data files are stored with Git LFS (see [.gitattributes](.gitattributes)), and files over 500 KB that are not tracked by LFS are rejected at commit time. If you are contributing to this project, set up Git LFS and the hooks locally by running the following commands:
+
+```bash
+git lfs install
+uv tool install pre-commit
+pre-commit install
+```
+
+## References
+
+The following documents provide additional information that may be useful when working on this project:
+
+- [Release Process](docs/release-process.md): Versioning, changelog fragments, and publishing a release
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for more details.
