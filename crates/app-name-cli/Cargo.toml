@@ -1,0 +1,22 @@
+[package]
+name = "app-name-cli"
+description = "A CarrNexa Rust CLI."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "app"
+path = "src/main.rs"
+
+[dependencies]
+app-name-core.workspace = true
+clap.workspace = true
+
+[lints]
+workspace = true

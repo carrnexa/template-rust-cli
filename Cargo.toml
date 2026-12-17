@@ -25,11 +25,13 @@ thiserror = "2.0.21"                               # Typed error enums for libra
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny" # Every unsafe operation needs its own `unsafe` block, even inside `unsafe fn`.
+unreachable_pub = "warn"        # Items only used within their crate should be `pub(crate)`, not `pub`.
 unused_qualifications = "warn"  # Flags paths that are already in scope.
 
 [workspace.lints.clippy]
 pedantic = {level = "warn", priority = -1}
 dbg_macro = "warn"                  # Debugging output left in code.
+mod_module_files = "warn"           # Use `module.rs` beside `module/` instead of `module/mod.rs`.
 todo = "warn"                       # Unfinished code paths.
 unimplemented = "warn"              # Unfinished code paths.
 undocumented_unsafe_blocks = "warn" # Every `unsafe` block needs a `// SAFETY:` comment.
