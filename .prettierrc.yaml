@@ -1,0 +1,10 @@
+printWidth: 100
+semi: true
+singleQuote: false
+quoteProps: "consistent"
+jsxSingleQuote: false
+trailingComma: "all"
+bracketSpacing: false
+objectWrap: "preserve"
+bracketSameLine: false
+arrowParens: "always"

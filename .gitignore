@@ -1,0 +1,18 @@
+# Build output from Cargo, including compiled files and executables
+/target/
+
+# Backup files written by rustfmt
+**/*.rs.bk
+
+# Debug information written by MSVC builds on Windows
+*.pdb
+
+# Mutation testing data written by cargo-mutants
+**/mutants.out*/
+
+# Stack traces rustc writes to the working directory when it hits an internal compiler error
+rustc-ice-*.txt
+
+# Environment files, which often hold secrets
+.env
+.envrc
