@@ -1,6 +1,7 @@
 //! Manages the changelog fragments under `changes/`.
 //!
-//! Appending records an entry for the current branch, and compiling turns every fragment into a new `CHANGELOG.md` release section.
+//! Appending records an entry for the current branch, and compiling turns every fragment into a new
+//! `CHANGELOG.md` release section.
 
 use std::ffi::OsStr;
 use std::fs;

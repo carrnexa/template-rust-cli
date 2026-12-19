@@ -24,8 +24,8 @@ tempfile = "3.27.0"                                # Temporary files and directo
 thiserror = "2.0.21"                               # Typed error enums for library crates.
 
 [workspace.lints.rust]
-unsafe_op_in_unsafe_fn = "deny" # Every unsafe operation needs its own `unsafe` block, even inside `unsafe fn`.
-unreachable_pub = "warn"        # Items only used within their crate should be `pub(crate)`, not `pub`.
+unsafe_op_in_unsafe_fn = "deny" # Unsafe operations need an `unsafe` block, even in `unsafe fn`.
+unreachable_pub = "warn"        # Items only used within their crate should be `pub(crate)`.
 unused_qualifications = "warn"  # Flags paths that are already in scope.
 
 [workspace.lints.clippy]

@@ -59,6 +59,7 @@ Code should read top to bottom and state exactly what it does.
 
 - Every public item has a doc comment: a one-line summary, then paragraphs split by concept. Add `# Errors`, `# Panics`, and `# Safety` sections where they apply.
 - Doc comments describe contracts and invariants, not implementation steps.
+- Wrap doc comments and regular comments at 100 columns, since rustfmt only wraps code. A summary may continue onto a second line, because rustdoc and clap treat the whole first paragraph as the summary. Text that cannot break cleanly, such as string literals, URLs, and TOML strings, may run past the limit.
 - Inline comments explain why, not what. Single-sentence comments start with a capital letter and have no trailing period.
 
 ## Testing

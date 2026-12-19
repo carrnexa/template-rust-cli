@@ -1,6 +1,7 @@
 //! Repository automation tasks, run with `cargo xtask <task>`.
 //!
-//! Most tasks are a fixed list of cargo invocations. `check` runs the same steps as CI, so a clean local run means CI should pass.
+//! Most tasks are a fixed list of cargo invocations. `check` runs the same steps as CI, so a clean
+//! local run means CI should pass.
 
 mod changelog;
 
