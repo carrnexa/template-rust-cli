@@ -69,7 +69,7 @@ impl Category {
     /// Returns the `CHANGELOG.md` heading for this category.
     pub(crate) fn heading(self) -> &'static str {
         match self {
-            Self::Breaking => "Breaking Changes",
+            Self::Breaking => "Breaking",
             Self::Added => "Added",
             Self::Changed => "Changed",
             Self::Deprecated => "Deprecated",
@@ -793,7 +793,7 @@ mod tests {
             "",
             "## [1.1.0] - 2026-12-15",
             "",
-            "### Breaking Changes",
+            "### Breaking",
             "",
             "- Removed the `--legacy` flag.",
             "",
