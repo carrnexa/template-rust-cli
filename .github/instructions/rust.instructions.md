@@ -25,6 +25,8 @@ Order a file's items by these sections, from top to bottom. Leave out any sectio
 
 Within each section, define helpers before the code that uses them where the order allows, so a file reads top-down. Types that describe a hierarchy, such as clap command and argument types, read from the root down instead.
 
+Keeping each type next to its `impl` blocks takes priority over defining helpers first. A free function called from an `impl` is therefore defined further down the file, so an unfamiliar call inside an `impl` is usually a local helper below it, not an import.
+
 ## Control Flow
 
 Code should read top to bottom and state exactly what it does.
