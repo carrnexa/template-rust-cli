@@ -8,7 +8,8 @@ applyTo: "**/*.rs"
 
 - Library crates hold pure logic with no terminal, file, network, or process I/O. Binary crates own I/O, argument parsing, and exit codes.
 - Keep modules small and focused on one concept. Prefer small types and helpers that reduce how much state a reader has to hold in their head.
-- Keep items private by default. Mark an item `pub` only when another crate needs it, and use `pub(crate)` when only other modules in the same crate do.
+- Keep items private by default. Mark an item `pub` only when another crate needs it, and use `pub(crate)` when only other modules in the same crate do. When code becomes needed elsewhere, first decide where it belongs. If it already sits in the module that owns its concept, widen its visibility only as far as the new use needs. If it sits somewhere that only happened to use it first, move it to where the concept belongs.
+- Prefer a separate focused function over generalizing an existing one with extra parameters or flags so it can serve two different uses.
 
 ## File Order
 
