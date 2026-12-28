@@ -116,6 +116,8 @@ uv tool install pre-commit
 pre-commit install
 ```
 
+The first commit takes a minute or two while pre-commit downloads Node.js and the hook tools. Later commits reuse them.
+
 ## References
 
 The following documents provide additional information that may be useful when working on this project:
