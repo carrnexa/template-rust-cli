@@ -1,0 +1,1 @@
+- Added a CI step that fails when `Cargo.lock` is out of date, such as after a version bump without refreshing the lockfile.
