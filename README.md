@@ -147,8 +147,10 @@ This repository uses Git hooks to run a series of checks before code is committe
 ```bash
 git lfs install
 uv tool install pre-commit
-pre-commit install
+uvx pre-commit install
 ```
+
+`uv tool install` keeps pre-commit installed so the hooks keep working, and `uvx` runs it without it being on your `PATH`. To run `pre-commit` by name instead, run `uv tool update-shell` once and open a new terminal.
 
 The first commit takes a minute or two while pre-commit downloads Node.js and the hook tools. Later commits reuse them.
 
