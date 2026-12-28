@@ -17,11 +17,6 @@
   /* Rust */
   "rust-analyzer.check.command": "clippy",
 
-  /* Even Better TOML */
-  "evenBetterToml.formatter.allowedBlankLines": 1,
-  "evenBetterToml.formatter.columnWidth": 100,
-  "evenBetterToml.formatter.compactInlineTables": true,
-
   /* Markdown */
   "markdown.validate.enabled": true,
   "markdown.validate.referenceLinks.enabled": "ignore",
