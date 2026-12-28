@@ -6,6 +6,7 @@
 - Run `cargo xtask check` before considering a change done. It runs formatting, clippy, tests, and docs exactly as CI does.
 - Record user-facing changes with `cargo xtask changelog append <category> '<entry>'`. See [release-process.md](../docs/release-process.md) for the categories and entry style.
 - Rust conventions live in [rust.instructions.md](instructions/rust.instructions.md).
+- Commit message conventions live in [commit-instructions.md](commit-instructions.md).
 
 ## Documentation
 
