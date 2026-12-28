@@ -1,0 +1,1 @@
+- Expanded the README checklist for new projects to cover resetting `CHANGELOG.md`, the `changes/` fragments, the workspace version, and the core crate's doc comment, with an example of the reset changelog, and to format the code before running the checks.
