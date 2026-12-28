@@ -24,6 +24,7 @@
 
   /* Markdown */
   "markdown.validate.enabled": true,
+  "markdown.validate.referenceLinks.enabled": "ignore",
 
   /* Associations */
   "files.associations": {
