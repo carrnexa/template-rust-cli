@@ -1,10 +1,10 @@
-# Dependency policy, checked by `cargo deny check` in CI.
+# Dependency policy, checked by `cargo deny check` in CI
 
 [graph]
 all-features = true
 
 [advisories]
-# Known vulnerabilities, unmaintained crates, and yanked versions fail the check.
+# Known vulnerabilities, unmaintained crates, and yanked versions fail the check
 yanked = "deny"
 ignore = []
 
@@ -18,7 +18,7 @@ unused-allowed-license = "allow" # The list covers common licenses before any de
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
-allow-wildcard-paths = true # Workspace path dependencies are not wildcards in practice.
+allow-wildcard-paths = true # Workspace path dependencies are not wildcards in practice
 
 [sources]
 unknown-registry = "deny"
