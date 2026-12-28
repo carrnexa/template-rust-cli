@@ -52,6 +52,10 @@ jobs:
 
       - uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
 
+      # Fails if Cargo.lock is out of date, such as after a version bump without `cargo check`
+      - name: Check lockfile
+        run: cargo fetch --locked
+
       - name: Run checks
         run: cargo xtask check
 

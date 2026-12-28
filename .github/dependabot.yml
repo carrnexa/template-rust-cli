@@ -26,8 +26,8 @@ updates:
       pre-commit:
         patterns: ["*"]
 
-  # Updates the pinned toolchain in rust-toolchain.toml. The `rust-version` minimum in Cargo.toml
-  # is raised by hand, only when the code needs a newer release.
+  # Updates the pinned toolchain in rust-toolchain.toml. Raise `rust-version` in Cargo.toml to the
+  # same release in the same pull request, so the minimum stays the version CI builds with.
   - package-ecosystem: rust-toolchain
     directory: /
     schedule:
