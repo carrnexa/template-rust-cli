@@ -1,0 +1,1 @@
+- Added an `invisible-characters` pre-commit hook that reports invisible characters and replaces spaces other than the ASCII space in every text file, while allowing tabs, line endings, and emoji sequences.

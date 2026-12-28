@@ -1,0 +1,1 @@
+- Changed VS Code to stop highlighting ambiguous characters in Markdown, so typographic punctuation and math symbols are no longer flagged.
