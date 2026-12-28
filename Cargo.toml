@@ -29,7 +29,7 @@ unreachable_pub = "warn"        # Items only used within their crate should be `
 unused_qualifications = "warn"  # Flags paths that are already in scope.
 
 [workspace.lints.clippy]
-pedantic = {level = "warn", priority = -1}
+pedantic = {level = "warn", priority = -1} # Stricter lints, which the lints below can override
 allow_attributes = "warn"                  # Use `#[expect]`, which flags exceptions once unneeded
 allow_attributes_without_reason = "warn"   # Every lint exception states why it is needed
 dbg_macro = "warn"                         # Debugging output left in code
