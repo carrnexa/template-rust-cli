@@ -9,10 +9,10 @@ The following software is required to use this repository:
 | Name | Tested Versions | Notes |
 | - | :-: | - |
 | [Rust (rustup)](https://rustup.rs) | 1.101.0 | rustup installs the pinned toolchain from [rust-toolchain.toml](rust-toolchain.toml) automatically |
-| [Git](https://git-scm.com/install/) | 2.51.0 | Only needed if cloning or contributing |
-| [Git LFS](https://git-lfs.com) | 3.7.0 | Only needed if cloning or contributing |
+| [Git](https://git-scm.com/install/) | 2.55.0 | Only needed if cloning or contributing |
+| [Git LFS](https://git-lfs.com) | 3.7.1 | Only needed if cloning or contributing |
 | [GitHub CLI](https://cli.github.com) | 2.106.1 | Only needed for publishing releases |
-| [uv](https://docs.astral.sh/uv/getting-started/installation/) | 0.11.17 | Only needed if contributing (installs pre-commit) |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | 0.11.24 | Only needed if contributing (installs pre-commit) |
 
 > [!NOTE]
 > The software versions listed above are known to work with this repository. Other versions may work as well, but it's not guaranteed.
@@ -119,17 +119,22 @@ cargo install --path crates/app-name-cli
 
 ## Checks
 
-Repository checks are run through `cargo xtask`, so local runs and CI use the same commands:
+Run these checks before opening a pull request. CI runs the same checks, with `cargo xtask check` on Linux and Windows and the others on Linux.
 
 | Command | Runs |
 | - | - |
-| `cargo xtask check` | Every check CI runs: format check, clippy, tests, and docs |
+| `cargo xtask check` | Format check, clippy, tests, and docs |
+| `uvx pre-commit run --all-files` | Every pre-commit hook, including markdownlint, Prettier, and taplo |
+| `cargo deny check` | The dependency license and advisory policy in [deny.toml](deny.toml) |
+
+To run `cargo deny` locally, install it with `cargo install --locked cargo-deny`. The steps in `cargo xtask check` can also be run one at a time:
+
+| Command | Runs |
+| - | - |
 | `cargo xtask fmt` | Formats all code in place |
 | `cargo xtask lint` | Clippy with warnings treated as errors |
 | `cargo xtask test` | All tests, including doc tests |
 | `cargo xtask doc` | Docs with warnings treated as errors |
-
-CI also runs every pre-commit hook other than the cargo ones, which `cargo xtask check` already covers. It also runs `cargo deny check` to enforce the dependency license and advisory policy in [deny.toml](deny.toml). To run `cargo deny` locally, install it with `cargo install --locked cargo-deny`.
 
 ## VS Code
 
@@ -142,8 +147,10 @@ This repository uses Git hooks to run a series of checks before code is committe
 ```bash
 git lfs install
 uv tool install pre-commit
-pre-commit install
+uvx pre-commit install
 ```
+
+`uv tool install` keeps pre-commit installed so the hooks keep working, and `uvx` runs it without it being on your `PATH`. To run `pre-commit` by name instead, run `uv tool update-shell` once and open a new terminal.
 
 The first commit takes a minute or two while pre-commit downloads Node.js and the hook tools. Later commits reuse them.
 

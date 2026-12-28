@@ -1,0 +1,2 @@
+- Changed the README's Checks section to list every check CI runs, including pre-commit and `cargo deny`, and pointed the Copilot instructions at it instead of repeating the commands.
+- Changed the hook setup in the README to run `pre-commit install` through `uvx`, so the hooks install without pre-commit on `PATH`.
