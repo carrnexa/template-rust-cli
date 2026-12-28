@@ -9,10 +9,10 @@ The following software is required to use this repository:
 | Name | Tested Versions | Notes |
 | - | :-: | - |
 | [Rust (rustup)](https://rustup.rs) | 1.101.0 | rustup installs the pinned toolchain from [rust-toolchain.toml](rust-toolchain.toml) automatically |
-| [Git](https://git-scm.com/install/) | 2.51.0 | Only needed if cloning or contributing |
-| [Git LFS](https://git-lfs.com) | 3.7.0 | Only needed if cloning or contributing |
+| [Git](https://git-scm.com/install/) | 2.55.0 | Only needed if cloning or contributing |
+| [Git LFS](https://git-lfs.com) | 3.7.1 | Only needed if cloning or contributing |
 | [GitHub CLI](https://cli.github.com) | 2.106.1 | Only needed for publishing releases |
-| [uv](https://docs.astral.sh/uv/getting-started/installation/) | 0.11.17 | Only needed if contributing (installs pre-commit) |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | 0.11.24 | Only needed if contributing (installs pre-commit) |
 
 > [!NOTE]
 > The software versions listed above are known to work with this repository. Other versions may work as well, but it's not guaranteed.
