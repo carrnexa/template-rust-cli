@@ -1,6 +1,6 @@
 [workspace]
 members = ["crates/*", "xtask"]
-default-members = ["crates/app-name-cli"] # Lets `cargo run` target the CLI without `--package`.
+default-members = ["crates/app-name-cli"] # Lets `cargo run` target the CLI without `--package`
 resolver = "3"
 
 [workspace.package]
@@ -18,15 +18,15 @@ publish = false
 app-name-core = {path = "crates/app-name-core"}
 
 # Third-party crates
-clap = {version = "4.6.10", features = ["derive"]} # Command-line argument parsing.
-jiff = "1.1.1"                                     # Dates and times with system time zone support.
-tempfile = "3.27.0"                                # Temporary files and directories for tests.
-thiserror = "2.0.21"                               # Typed error enums for library crates.
+clap = {version = "4.6.10", features = ["derive"]} # Command-line argument parsing
+jiff = "1.1.1"                                     # Dates and times with system time zone support
+tempfile = "3.27.0"                                # Temporary files and directories for tests
+thiserror = "2.0.21"                               # Typed error enums for library crates
 
 [workspace.lints.rust]
-unsafe_op_in_unsafe_fn = "deny" # Unsafe operations need an `unsafe` block, even in `unsafe fn`.
-unreachable_pub = "warn"        # Items only used within their crate should be `pub(crate)`.
-unused_qualifications = "warn"  # Flags paths that are already in scope.
+unsafe_op_in_unsafe_fn = "deny" # Unsafe operations need an `unsafe` block, even in `unsafe fn`
+unreachable_pub = "warn"        # Items only used within their crate should be `pub(crate)`
+unused_qualifications = "warn"  # Flags paths that are already in scope
 
 [workspace.lints.clippy]
 pedantic = {level = "warn", priority = -1} # Stricter lints, which the lints below can override
@@ -43,5 +43,5 @@ unwrap_used = "warn"                       # Prefer `expect` with a message, or 
 broken_intra_doc_links = "deny"
 
 [profile.release]
-codegen-units = 1 # Slower builds, better optimization.
-lto = "fat"       # Cross-crate optimization for the final binary.
+codegen-units = 1 # Slower builds, better optimization
+lto = "fat"       # Cross-crate optimization for the final binary
