@@ -119,17 +119,22 @@ cargo install --path crates/app-name-cli
 
 ## Checks
 
-Repository checks are run through `cargo xtask`, so local runs and CI use the same commands:
+Run these checks before opening a pull request. CI runs the same checks, with `cargo xtask check` on Linux and Windows and the others on Linux.
 
 | Command | Runs |
 | - | - |
-| `cargo xtask check` | Every check CI runs: format check, clippy, tests, and docs |
+| `cargo xtask check` | Format check, clippy, tests, and docs |
+| `uvx pre-commit run --all-files` | Every pre-commit hook, including markdownlint, Prettier, and taplo |
+| `cargo deny check` | The dependency license and advisory policy in [deny.toml](deny.toml) |
+
+To run `cargo deny` locally, install it with `cargo install --locked cargo-deny`. The steps in `cargo xtask check` can also be run one at a time:
+
+| Command | Runs |
+| - | - |
 | `cargo xtask fmt` | Formats all code in place |
 | `cargo xtask lint` | Clippy with warnings treated as errors |
 | `cargo xtask test` | All tests, including doc tests |
 | `cargo xtask doc` | Docs with warnings treated as errors |
-
-CI also runs every pre-commit hook other than the cargo ones, which `cargo xtask check` already covers. It also runs `cargo deny check` to enforce the dependency license and advisory policy in [deny.toml](deny.toml). To run `cargo deny` locally, install it with `cargo install --locked cargo-deny`.
 
 ## VS Code
 
