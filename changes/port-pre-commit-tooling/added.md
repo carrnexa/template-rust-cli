@@ -1,0 +1,2 @@
+- Added markdownlint-cli2 to pre-commit, using the same `.markdownlint.jsonc` rules as the VS Code extension and fixing what it can, so only problems that need a person block the commit.
+- Added Prettier and taplo pre-commit hooks, so JSON, YAML, and TOML formatting is checked at commit time and not only on save in VS Code.
