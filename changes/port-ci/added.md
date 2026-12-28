@@ -1,0 +1,1 @@
+- Added a Lint job to CI that runs every pre-commit hook other than the cargo ones, which the Check job already covers, and allowed CI to be started by hand.
