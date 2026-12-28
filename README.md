@@ -40,18 +40,42 @@ Once generated, update all project-specific values to avoid conflicts with the o
 
 | File | Values |
 | - | - |
-| [Cargo.toml](Cargo.toml) | `repository`, `default-members`, and the `app-name-core` entry in `[workspace.dependencies]` |
+| [Cargo.toml](Cargo.toml) | `repository`, `default-members`, the `app-name-core` entry in `[workspace.dependencies]`, and `version`, reset to the new project's starting version, such as `0.1.0` |
 | [crates/app-name-core/Cargo.toml](crates/app-name-core/Cargo.toml) | `name` and `description` |
+| [crates/app-name-core/src/lib.rs](crates/app-name-core/src/lib.rs) | The crate doc comment, which describes the template rather than the project |
 | [crates/app-name-cli/Cargo.toml](crates/app-name-cli/Cargo.toml) | `name`, `description`, the `[[bin]]` `name`, and the `app-name-core` dependency |
 | [crates/app-name-cli/src/main.rs](crates/app-name-cli/src/main.rs) | The `name` in `#[command(...)]` and the `Cli` doc comment, which becomes the help description |
 | [crates/app-name-cli/src/commands/example.rs](crates/app-name-cli/src/commands/example.rs) | The `app_name_core` import |
 | [crates/app-name-cli/tests/cli.rs](crates/app-name-cli/tests/cli.rs) | `CARGO_BIN_EXE_app` and the expected help description |
 | [.github/copilot-instructions.md](.github/copilot-instructions.md) | The crate names in the project context |
+| [CHANGELOG.md](CHANGELOG.md) | Reset to an empty `[Unreleased]` section with no release sections or version links, as shown below |
+| [changes/](changes/) | Every fragment directory deleted, with only `.gitkeep` kept |
 
 > [!TIP]
 > Name the crates after the project with a `-core` and `-cli` suffix, and rename their directories under `crates/` to match. For example, a project named `new-project` would use the crates `new-project-core` and `new-project-cli` in `crates/new-project-core/` and `crates/new-project-cli/`, import the core crate as `new_project_core`, and name the binary `new-project`.
 
-After those updates are made, run `cargo xtask check` to confirm everything still builds and passes; then, remove this section and update any remaining references below.
+The reset `CHANGELOG.md` keeps the header and points the `[Unreleased]` link at the new repository's commit history. The changelog task turns it into a comparison link when the first release is compiled.
+
+```markdown
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+[Unreleased]: https://github.com/carrnexa/<new-repo-name>/commits/main
+```
+
+After those updates are made, format the code and run the checks to confirm everything still builds and passes. Renaming the crates can change how imports sort, so the check fails until the code is formatted:
+
+```bash
+cargo xtask fmt
+cargo xtask check
+```
+
+Then remove this section and update any remaining references below.
 
 ## Quickstart
 
