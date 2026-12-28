@@ -1,0 +1,1 @@
+- Linked the commit message instructions from the Copilot instructions, so agents follow the same message style as VS Code commit message generation.
