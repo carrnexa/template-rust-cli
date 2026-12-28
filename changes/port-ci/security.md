@@ -1,0 +1,1 @@
+- Pinned the GitHub Actions used by CI to full commit SHAs, so a moved or compromised tag can't change the code CI runs.

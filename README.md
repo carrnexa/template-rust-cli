@@ -104,7 +104,7 @@ Repository checks are run through `cargo xtask`, so local runs and CI use the sa
 | `cargo xtask test` | All tests, including doc tests |
 | `cargo xtask doc` | Docs with warnings treated as errors |
 
-CI also runs `cargo deny check` to enforce the dependency license and advisory policy in [deny.toml](deny.toml). To run it locally, install it with `cargo install --locked cargo-deny`.
+CI also runs every pre-commit hook other than the cargo ones, which `cargo xtask check` already covers. It also runs `cargo deny check` to enforce the dependency license and advisory policy in [deny.toml](deny.toml). To run `cargo deny` locally, install it with `cargo install --locked cargo-deny`.
 
 ## Git Hooks
 
