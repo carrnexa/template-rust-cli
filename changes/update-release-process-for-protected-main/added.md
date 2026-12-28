@@ -1,0 +1,1 @@
+- Added GitHub CLI to the required software for publishing releases.
