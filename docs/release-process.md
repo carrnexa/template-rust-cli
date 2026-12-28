@@ -49,13 +49,16 @@ The task creates the branch's directory and category file as needed and adds the
 
 ## Publishing a Release
 
-Follow these steps to publish a release. Step 6 is manual until a tag-triggered release workflow is added.
+`main` only accepts changes through pull requests, so a release is prepared on its own branch and merged like any other change. The tag is created on the merge commit once the pull request is merged, and the GitHub release stays a draft until then, so nothing permanent happens before the release has been reviewed. Publishing the release is manual until a release workflow is added.
 
-1. Start from an up-to-date `main` branch:
+Run the commands from the repository root.
+
+1. Create a release branch from an up-to-date `main` branch:
 
     ```bash
     git switch main
     git pull --ff-only
+    git switch -c release/vX.Y.Z
     ```
 
 2. Update `version` in `[workspace.package]` in the root `Cargo.toml`, then refresh `Cargo.lock` so it records the new version:
@@ -79,21 +82,80 @@ Follow these steps to publish a release. Step 6 is manual until a tag-triggered 
     cargo deny check
     ```
 
-5. Commit the release, tag it, and push both:
+5. Commit the release, push the branch, and open a pull request:
 
     ```bash
     git add Cargo.toml Cargo.lock CHANGELOG.md changes
     git commit -m "Prepare release vX.Y.Z"
-    git tag -a vX.Y.Z -m "Release vX.Y.Z"
-    git push origin main vX.Y.Z
+    git push -u origin release/vX.Y.Z
+    gh pr create --base main --title "Prepare release vX.Y.Z" --body "Bumps the version to X.Y.Z and compiles the changelog fragments into CHANGELOG.md."
     ```
 
-6. Create a GitHub release from the tag, using the new `CHANGELOG.md` section as the release notes. If the project distributes binaries, build them from the tag with `cargo build --release` and attach them to the release.
+6. Copy the new `CHANGELOG.md` section, without its heading, into a temporary `release-notes.md` file. Then create a draft release with it:
 
-## Protected Branches
+    ```bash
+    gh release create vX.Y.Z --draft --title "vX.Y.Z" --notes-file release-notes.md
+    ```
 
-If `main` requires pull requests, make steps 2 through 5 on a `release/vX.Y.Z` branch without creating the tag, and merge it through a pull request. Then tag the merge commit on `main`, push the tag, and continue with step 6.
+    A draft release has no tag yet. Its tag is created when it is published in step 10. Delete `release-notes.md` once the draft exists. If the project distributes binaries, build them from the release branch with `cargo build --release --locked` and attach them to the draft with `gh release upload vX.Y.Z <files>`.
+
+7. Review the pull request and the draft release together. Check for:
+
+    - The expected version in `Cargo.toml`, and matching version changes for the workspace crates in `Cargo.lock` with no unrelated lockfile changes.
+    - A new `CHANGELOG.md` section with correctly grouped and worded entries and updated comparison links.
+    - Clear migration guidance for any breaking changes.
+    - Only the released fragment directories removed from `changes/`.
+    - Release notes on the draft that match the new changelog section.
+    - Any binaries attached to the draft.
+    - Passing CI.
+
+8. Before merging, make sure the release branch still contains the current `main`. Otherwise, changes merged into `main` after step 1 would be released without changelog entries, and any attached binaries would no longer match the tagged commit. From the release branch, count the commits on `main` that the branch is missing:
+
+    ```bash
+    git fetch origin
+    git rev-list --count HEAD..origin/main
+    ```
+
+    A result of `0` means the branch is current. Any other result means it is behind, so don't merge it, and follow [Restarting a Release](#restarting-a-release) instead.
+
+9. Merge the pull request, update `main`, and look up the merge commit, which is the release commit:
+
+    ```bash
+    gh pr merge release/vX.Y.Z --merge --delete-branch
+    git switch main
+    git pull --ff-only
+    gh pr view release/vX.Y.Z --json mergeCommit --jq .mergeCommit.oid
+    ```
+
+    Confirm that the release commit has the same files as the release branch the draft was prepared from. Its second parent is the last commit on the release branch, so an empty result means they match:
+
+    ```bash
+    git diff --stat <release-commit>^2 <release-commit>
+    ```
+
+10. Tag the release commit, push the tag, and publish the draft:
+
+    ```bash
+    git tag -a vX.Y.Z <release-commit> -m "Release vX.Y.Z"
+    git push origin vX.Y.Z
+    gh release edit vX.Y.Z --draft=false --latest
+    ```
+
+    Naming the commit keeps the tag on the release commit even if something else has been merged into `main` since. Pushing the annotated tag before publishing means GitHub uses it rather than creating a lightweight tag when the release is published.
+
+## Restarting a Release
+
+A release has to be prepared again if `main` moves ahead of the release branch before it is merged, or if the release should not go ahead. Don't use the pull request's "Update branch" button to catch up, since that brings in new fragments without compiling them into the changelog. Instead, close the pull request and delete the draft release and the branch:
+
+```bash
+gh pr close release/vX.Y.Z --delete-branch
+gh release delete vX.Y.Z --yes
+```
+
+Nothing has been tagged or published at this point, so nothing is lost. Start again from step 1 of [Publishing a Release](#publishing-a-release) when the release is ready.
 
 ## Fixing a Published Release
 
-Once a release has been published, never move, recreate, or force-update its tag. Fix the problem through normal development and publish a new patch version instead.
+Releases are immutable once published. GitHub locks the tag and any attached files and adds a signed release attestation that `gh release verify vX.Y.Z` checks. Fix any problem through normal development and publish a new patch version instead.
+
+Until it is published, a draft release can be edited or deleted freely. If the release pull request needs changes, push them to the release branch, then rebuild any attached binaries and replace them on the draft before merging.
