@@ -31,14 +31,14 @@ unused_qualifications = "warn"  # Flags paths that are already in scope.
 [workspace.lints.clippy]
 pedantic = {level = "warn", priority = -1}
 
-allow_attributes = "warn"                # Use `#[expect]`, which fails once the lint it silences stops firing.
-allow_attributes_without_reason = "warn" # Every lint exception states why it is needed.
-dbg_macro = "warn"                       # Debugging output left in code.
-mod_module_files = "warn"                # Use `module.rs` beside `module/` instead of `module/mod.rs`.
-todo = "warn"                            # Unfinished code paths.
-unimplemented = "warn"                   # Unfinished code paths.
-undocumented_unsafe_blocks = "warn"      # Every `unsafe` block needs a `// SAFETY:` comment.
-unwrap_used = "warn"                     # Prefer `expect` with a message, or real error handling.
+allow_attributes = "warn"                # Use `#[expect]`, which flags exceptions once unneeded
+allow_attributes_without_reason = "warn" # Every lint exception states why it is needed
+dbg_macro = "warn"                       # Debugging output left in code
+mod_module_files = "warn"                # Use `module.rs` beside `module/`, not `module/mod.rs`
+todo = "warn"                            # Unfinished code paths
+unimplemented = "warn"                   # Unfinished code paths
+undocumented_unsafe_blocks = "warn"      # Every `unsafe` block needs a `// SAFETY:` comment
+unwrap_used = "warn"                     # Prefer `expect` with a message, or real error handling
 
 [workspace.lints.rustdoc]
 broken_intra_doc_links = "deny"
