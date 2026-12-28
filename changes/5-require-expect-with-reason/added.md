@@ -1,0 +1,1 @@
+- Added the `allow_attributes` and `allow_attributes_without_reason` clippy lints, so every lint exception uses `#[expect]` with a reason and stale exceptions fail the build once the lint they silence stops firing.
