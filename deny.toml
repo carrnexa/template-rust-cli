@@ -13,7 +13,8 @@ ignore = []
 # ship with the software. Copyleft licenses such as GPL fail the check.
 allow = ["Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MIT", "Unicode-3.0", "Zlib"]
 confidence-threshold = 0.8
-# The list covers common licenses before any dependency uses them.
+
+# Don't warn about allowed licenses no dependency uses yet, since the list is set up in advance.
 unused-allowed-license = "allow"
 
 [bans]
