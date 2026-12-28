@@ -1,1 +1,0 @@
-- Rewrote the release process for a protected `main`: each release is prepared on a `release/vX.Y.Z` branch and merged through a pull request with a draft GitHub release, and the merge commit is tagged and the draft published only after the branch is confirmed to contain the current `main`.

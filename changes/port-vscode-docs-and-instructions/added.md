@@ -1,1 +1,0 @@
-- Added a VS Code section to the README covering workspace trust and recommended extensions.

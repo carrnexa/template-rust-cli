@@ -54,7 +54,7 @@ dependencies = [
 
 [[package]]
 name = "app-name-cli"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "app-name-core",
  "clap",
@@ -62,7 +62,7 @@ dependencies = [
 
 [[package]]
 name = "app-name-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "thiserror",
 ]
@@ -413,7 +413,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "clap",
  "jiff",
