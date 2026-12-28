@@ -1,3 +1,4 @@
+minimum_pre_commit_version: "4.4.0" # First version with `language: unsupported`.
 default_install_hook_types: [pre-commit, prepare-commit-msg]
 default_stages: [pre-commit]
 default_language_version:
@@ -13,13 +14,13 @@ repos:
         stages: [prepare-commit-msg]
       - id: cargo-fmt
         name: cargo fmt
-        language: system
+        language: unsupported
         entry: cargo fmt --all
         types: [rust]
         pass_filenames: false
       - id: cargo-clippy
         name: cargo clippy
-        language: system
+        language: unsupported
         entry: cargo clippy --workspace --all-targets --all-features -- -D warnings
         types_or: [rust, toml]
         pass_filenames: false
