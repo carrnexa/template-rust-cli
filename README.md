@@ -8,7 +8,7 @@ The following software is required to use this repository:
 
 | Name | Tested Versions | Notes |
 | - | :-: | - |
-| [Rust (rustup)](https://rustup.rs) | 1.100.1 | rustup installs the pinned toolchain from [rust-toolchain.toml](rust-toolchain.toml) automatically |
+| [Rust (rustup)](https://rustup.rs) | 1.101.0 | rustup installs the pinned toolchain from [rust-toolchain.toml](rust-toolchain.toml) automatically |
 | [Git](https://git-scm.com/install/) | 2.51.0 | Only needed if cloning or contributing |
 | [Git LFS](https://git-lfs.com) | 3.7.0 | Only needed if cloning or contributing |
 | [GitHub CLI](https://cli.github.com) | 2.106.1 | Only needed for publishing releases |

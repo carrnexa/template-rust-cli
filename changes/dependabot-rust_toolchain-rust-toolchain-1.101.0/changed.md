@@ -1,0 +1,1 @@
+- Updated the pinned Rust toolchain in `rust-toolchain.toml` to 1.101.0.
