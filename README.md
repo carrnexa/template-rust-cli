@@ -106,6 +106,10 @@ Repository checks are run through `cargo xtask`, so local runs and CI use the sa
 
 CI also runs `cargo deny check` to enforce the dependency license and advisory policy in [deny.toml](deny.toml). To run it locally, install it with `cargo install --locked cargo-deny`.
 
+## VS Code
+
+This repository includes workspace settings and recommended extensions for VS Code. When you first open the folder, trust the workspace and install the recommended extensions when prompted, or run **Extensions: Show Recommended Extensions** from the Command Palette. The formatters set in [.vscode/settings.json](.vscode/settings.json) do nothing until their extensions are installed.
+
 ## Git Hooks
 
 This repository uses Git hooks to run a series of checks before code is committed and to prefix commit messages with the issue reference from the branch name (e.g. `GH-123:` or `ABC-123:`). Binary and data files are stored with Git LFS (see [.gitattributes](.gitattributes)), and files over 500 KB that are not tracked by LFS are rejected at commit time. If you are contributing to this project, set up Git LFS and the hooks locally by running the following commands:
