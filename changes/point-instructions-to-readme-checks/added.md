@@ -1,1 +1,0 @@
-- Added comment placement rules to the Rust instructions, covering blank lines before group labels and when to use trailing comments.

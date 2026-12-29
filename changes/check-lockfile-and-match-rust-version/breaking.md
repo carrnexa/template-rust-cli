@@ -1,1 +1,0 @@
-- Raised the minimum supported Rust version in `Cargo.toml` to 1.101, matching the pinned toolchain CI builds with. It now moves with each toolchain update instead of staying at an older, untested release.

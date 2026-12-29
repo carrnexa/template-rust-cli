@@ -1,4 +1,0 @@
-- Changed markdownlint to report undefined shortcut reference links, ignoring task list checkboxes and GitHub alerts such as `[!NOTE]`, and changed VS Code to leave reference link checks to markdownlint.
-- Moved the TOML formatting settings from `.vscode/settings.json` into `.taplo.toml`, so VS Code and the taplo hook use the same settings.
-- Pinned the Node.js version used by pre-commit hooks to the current LTS release, so a new Node.js prerelease can no longer break hook installs.
-- Changed the `cargo fmt` and `cargo clippy` hooks to pre-commit's `unsupported` language, the new name for `system`, and required pre-commit 4.4.0 or later.

@@ -1,1 +1,0 @@
-- Added a Dependabot configuration that opens grouped monthly update pull requests for Cargo dependencies, GitHub Actions, and pre-commit hooks, and monthly updates for the pinned Rust toolchain.
