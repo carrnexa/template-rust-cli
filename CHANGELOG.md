@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-29
+
+### Changed
+
+- Moved the comment rules from the Rust instructions into the Copilot instructions, so they cover configuration and workflow files too, and added that comments only explain what the code doesn't make clear and stay trailing in dense sections when they fit.
+
 ## [1.0.0] - 2026-12-28
 
 ### Breaking
@@ -49,5 +55,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Pinned the GitHub Actions used by CI to full commit SHAs, so a moved or compromised tag can't change the code CI runs.
 
-[Unreleased]: https://github.com/carrnexa/template-rust-cli/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/carrnexa/template-rust-cli/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/carrnexa/template-rust-cli/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/carrnexa/template-rust-cli/releases/tag/v1.0.0
