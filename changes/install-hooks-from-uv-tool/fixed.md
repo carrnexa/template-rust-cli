@@ -1,0 +1,1 @@
+- Fixed the README's hook setup, which ran `pre-commit install` through `uvx`. That records uv's cache in the hooks, so they stopped working once the cache was cleaned. The setup now adds uv's tool folder to `PATH` and runs the installed `pre-commit`.
