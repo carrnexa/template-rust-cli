@@ -44,8 +44,6 @@ Code should read top to bottom and state exactly what it does.
 
 - Use blank lines to group statements that belong to the same concept. This is a judgment call, not a fixed rule. Small, simple functions can stay dense. In longer functions, end a group after a finished block (`for`, `while`, `match`, or an `if` body) before the next statement, and keep a `let` next to the guard that checks it. When a longer group needs internal structure but still belongs together, label its sub-steps with short comments instead of splitting it apart.
 - Separate the final expression or `return` from the code before it with a blank line, unless it returns a binding created on the line directly above.
-- Put a blank line before a comment that labels a group, unless it is the first line of a block. A comment that explains a single line stays directly above that line, attached to its group.
-- Use trailing comments for dense, parallel lines such as config tables, or for a line that already sits under a group label. Otherwise, put the comment on its own line above the code.
 
 ## Naming
 
@@ -64,8 +62,7 @@ Code should read top to bottom and state exactly what it does.
 
 - Every public item has a doc comment: a one-line summary, then paragraphs split by concept. Add `# Errors`, `# Panics`, and `# Safety` sections where they apply.
 - Doc comments describe contracts and invariants, not implementation steps.
-- Wrap doc comments and regular comments at 100 columns, since rustfmt only wraps code. A summary may continue onto a second line, because rustdoc and clap treat the whole first paragraph as the summary. Text that cannot break cleanly, such as string literals, URLs, and TOML strings, may run past the limit.
-- Inline comments explain why, not what. Single-sentence comments start with a capital letter and have no trailing period.
+- Wrap doc comments at 100 columns like other comments. A summary may continue onto a second line, because rustdoc and clap treat the whole first paragraph as the summary.
 
 ## Testing
 
