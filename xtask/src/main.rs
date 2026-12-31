@@ -5,10 +5,11 @@
 
 mod changelog;
 mod git;
+mod issue_prefix;
 
 use std::env;
 use std::ffi::{OsStr, OsString};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{self, Command};
 
 use clap::builder::{PossibleValue, TypedValueParser};
@@ -46,6 +47,12 @@ enum Task {
         #[command(subcommand)]
         action: ChangelogAction,
     },
+
+    /// Run a Git hook. prek runs these as `.pre-commit-config.yaml` configures.
+    Hook {
+        #[command(subcommand)]
+        hook: HookTask,
+    },
 }
 
 /// Actions available under `cargo xtask changelog`.
@@ -64,6 +71,16 @@ enum ChangelogAction {
 
     /// Compile every fragment into a new CHANGELOG.md release section.
     Compile,
+}
+
+/// Hooks available under `cargo xtask hook`.
+#[derive(Debug, Subcommand)]
+enum HookTask {
+    /// Prefix a commit message with the issue reference from the branch name.
+    IssuePrefix {
+        /// The file holding the commit message, which Git passes to the hook.
+        message_file: PathBuf,
+    },
 }
 
 /// Parses a changelog category from its name or any unique prefix.
@@ -257,6 +274,21 @@ fn run_changelog_compile() -> process::ExitCode {
     process::ExitCode::SUCCESS
 }
 
+/// Prefixes a commit message with the issue reference from the branch name.
+fn run_issue_prefix(message_file: &Path) -> process::ExitCode {
+    let Some(repository_root) = repository_root() else {
+        eprintln!("xtask: could not locate the repository root");
+        return process::ExitCode::FAILURE;
+    };
+
+    if let Err(error) = issue_prefix::run(repository_root, message_file) {
+        eprintln!("xtask: {error}");
+        return process::ExitCode::FAILURE;
+    }
+
+    process::ExitCode::SUCCESS
+}
+
 fn main() -> process::ExitCode {
     let cli = Cli::parse();
 
@@ -272,5 +304,8 @@ fn main() -> process::ExitCode {
         Task::Changelog {
             action: ChangelogAction::Compile,
         } => run_changelog_compile(),
+        Task::Hook {
+            hook: HookTask::IssuePrefix { message_file },
+        } => run_issue_prefix(&message_file),
     }
 }
