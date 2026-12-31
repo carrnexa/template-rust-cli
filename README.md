@@ -112,7 +112,7 @@ cargo install --path crates/app-name-cli
 | - | - |
 | [crates/app-name-core/](crates/app-name-core/) | Library crate holding pure logic with no terminal, file, or process I/O |
 | [crates/app-name-cli/](crates/app-name-cli/) | Binary crate that owns argument parsing, I/O, and exit codes |
-| [xtask/](xtask/) | Repository automation run through `cargo xtask`, including the Git hooks |
+| [xtask/](xtask/) | Repository automation run through `cargo xtask`, including the commit message hook |
 | [changes/](changes/) | Changelog fragments for the next release |
 | [docs/](docs/) | Process documentation |
 
