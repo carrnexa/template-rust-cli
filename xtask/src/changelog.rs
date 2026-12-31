@@ -7,10 +7,11 @@ use std::ffi::OsStr;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use clap::ValueEnum;
 use thiserror::Error;
+
+use crate::git;
 
 const UNRELEASED_HEADING: &str = "## [Unreleased]";
 const UNRELEASED_LINK_PREFIX: &str = "[Unreleased]: ";
@@ -453,21 +454,11 @@ fn sorted_dir_entries(dir: &Path) -> Result<Vec<PathBuf>, ChangelogError> {
 /// Returns [`ChangelogError::NotOnBranch`] if `HEAD` is detached, or [`ChangelogError::Git`] if
 /// git could not be run.
 pub(crate) fn read_current_branch(repository_root: &Path) -> Result<String, ChangelogError> {
-    let git_output = Command::new("git")
-        .args(["symbolic-ref", "--short", "-q", "HEAD"])
-        .current_dir(repository_root)
-        .output()
-        .map_err(|source| ChangelogError::Git { source })?;
-    if !git_output.status.success() {
+    let branch_name =
+        git::current_branch(repository_root).map_err(|source| ChangelogError::Git { source })?;
+    let Some(branch_name) = branch_name else {
         return Err(ChangelogError::NotOnBranch);
-    }
-
-    let branch_name = String::from_utf8_lossy(&git_output.stdout)
-        .trim()
-        .to_owned();
-    if branch_name.is_empty() {
-        return Err(ChangelogError::NotOnBranch);
-    }
+    };
 
     Ok(branch_name)
 }

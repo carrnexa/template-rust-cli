@@ -1,0 +1,3 @@
+- Replaced pre-commit with prek, a single binary that reads the same `.pre-commit-config.yaml`, so contributing no longer needs Python or uv. Install the hooks with `prek install` and run them with `prek run --all-files`.
+- Rewrote the issue prefix hook in Rust as `cargo xtask hook issue-prefix`, with the same behavior and tests, and switched the standard checks to prek's built-in hooks and taplo to a build from crates.io.
+- Replaced the invisible character hook script with prek's built-in `deny-pattern` and `replace-pattern` hooks, which also catch Hangul fillers, the blank braille pattern, the combining grapheme joiner, and variation selectors used to hide data in emoji.

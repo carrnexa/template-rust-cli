@@ -79,7 +79,7 @@ Run the commands from the repository root.
 
     ```bash
     cargo xtask check
-    uvx pre-commit run --all-files
+    prek run --all-files
     cargo deny check
     ```
 

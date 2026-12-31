@@ -1,0 +1,1 @@
+- Removed the `hooks/` folder of Python hook scripts and uv from the required software.
