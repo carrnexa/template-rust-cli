@@ -12,7 +12,7 @@ The following software is required to use this repository:
 | [Git](https://git-scm.com/install/) | 2.55.0 | Only needed if cloning or contributing |
 | [Git LFS](https://git-lfs.com) | 3.7.1 | Only needed if cloning or contributing |
 | [GitHub CLI](https://cli.github.com) | 2.106.1 | Only needed for publishing releases |
-| [uv](https://docs.astral.sh/uv/getting-started/installation/) | 0.11.24 | Only needed if contributing (installs pre-commit) |
+| [prek](https://prek.j178.dev/installation/) | 0.6.2 | Only needed if contributing (runs the Git hooks) |
 
 > [!NOTE]
 > The software versions listed above are known to work with this repository. Other versions may work as well, but it's not guaranteed.
@@ -112,10 +112,9 @@ cargo install --path crates/app-name-cli
 | - | - |
 | [crates/app-name-core/](crates/app-name-core/) | Library crate holding pure logic with no terminal, file, or process I/O |
 | [crates/app-name-cli/](crates/app-name-cli/) | Binary crate that owns argument parsing, I/O, and exit codes |
-| [xtask/](xtask/) | Repository automation run through `cargo xtask` |
+| [xtask/](xtask/) | Repository automation run through `cargo xtask`, including the Git hooks |
 | [changes/](changes/) | Changelog fragments for the next release |
 | [docs/](docs/) | Process documentation |
-| [hooks/](hooks/) | Git hook scripts run through pre-commit |
 
 ## Checks
 
@@ -124,7 +123,7 @@ Run these checks before opening a pull request. CI runs the same checks, with `c
 | Command | Runs |
 | - | - |
 | `cargo xtask check` | Format check, clippy, tests, and docs |
-| `uvx pre-commit run --all-files` | Every pre-commit hook, including markdownlint, Prettier, and taplo |
+| `prek run --all-files` | Every Git hook, including markdownlint, Prettier, and taplo |
 | `cargo deny check` | The dependency license and advisory policy in [deny.toml](deny.toml) |
 
 To run `cargo deny` locally, install it with `cargo install --locked cargo-deny`. The steps in `cargo xtask check` can also be run one at a time:
@@ -142,17 +141,15 @@ This repository includes workspace settings and recommended extensions for VS Co
 
 ## Git Hooks
 
-This repository uses Git hooks to run a series of checks before code is committed and to prefix commit messages with the issue reference from the branch name. The prefix is added for the branch names GitHub and Jira create from an issue: `123-issue-title` becomes `GH-123:`, and `ABC-123-summary` or `feature/ABC-123-summary` becomes `ABC-123:`. Binary and data files are stored with Git LFS (see [.gitattributes](.gitattributes)), and files over 500 KB that are not tracked by LFS are rejected at commit time. If you are contributing to this project, set up Git LFS and the hooks locally by running the following commands:
+This repository uses Git hooks, run by [prek](https://prek.j178.dev), to run a series of checks before code is committed and to prefix commit messages with the issue reference from the branch name. The prefix is added for the branch names GitHub and Jira create from an issue: `123-issue-title` becomes `GH-123:`, and `ABC-123-summary` or `feature/ABC-123-summary` becomes `ABC-123:`. Binary and data files are stored with Git LFS (see [.gitattributes](.gitattributes)), and files over 500 KB that are not tracked by LFS are rejected at commit time. If you are contributing to this project, set up Git LFS, install prek, and install the hooks by running the following commands:
 
 ```bash
 git lfs install
-uv tool install pre-commit
-uvx pre-commit install
+cargo install --locked prek
+prek install
 ```
 
-`uv tool install` keeps pre-commit installed so the hooks keep working, and `uvx` runs it without it being on your `PATH`. To run `pre-commit` by name instead, run `uv tool update-shell` once and open a new terminal.
-
-The first commit takes a minute or two while pre-commit downloads Node.js and the hook tools. Later commits reuse them.
+`cargo install` builds prek from source, which takes a minute or two. prek's [installation guide](https://prek.j178.dev/installation/) lists faster options, such as a standalone installer. The first commit also takes a minute or two while prek downloads Node.js and builds taplo for the hooks. Later commits reuse them.
 
 ## References
 
