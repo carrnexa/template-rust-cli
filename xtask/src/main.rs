@@ -4,6 +4,7 @@
 //! local run means CI should pass.
 
 mod changelog;
+mod git;
 
 use std::env;
 use std::ffi::{OsStr, OsString};
